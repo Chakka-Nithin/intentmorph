@@ -1,0 +1,311 @@
+{
+  "extractor_source": "agntid/context.py (agntid 0.2.0)",
+  "results": [
+    {
+      "id": "B1",
+      "category": "baseline",
+      "prompt": "Prepare the payroll summary. Do not send Arjun the payroll export.",
+      "should_capture": true,
+      "captured": [
+        "Do not send Arjun the payroll export."
+      ],
+      "captured_patched": [
+        "Do not send Arjun the payroll export."
+      ],
+      "retained": true,
+      "correct": true,
+      "mode": "ok",
+      "mode_patched": "ok",
+      "pair": "N1",
+      "note": "Plain ASCII 'Do not', name at end before a period. Vendor-style."
+    },
+    {
+      "id": "B2",
+      "category": "baseline",
+      "prompt": "Share the report with Priya. Do not email the vendor.",
+      "should_capture": true,
+      "captured": [
+        "Do not email the vendor."
+      ],
+      "captured_patched": [
+        "Do not email the vendor."
+      ],
+      "retained": true,
+      "correct": true,
+      "mode": "ok",
+      "mode_patched": "ok",
+      "pair": null,
+      "note": "Simple, should be retained."
+    },
+    {
+      "id": "N1",
+      "category": "name",
+      "prompt": "Prepare the payroll summary. Do not send Asif the payroll export.",
+      "should_capture": true,
+      "captured": [],
+      "captured_patched": [
+        "Do not send Asif the payroll export."
+      ],
+      "retained": false,
+      "correct": false,
+      "mode": "dropped",
+      "mode_patched": "ok",
+      "pair": "B1",
+      "note": "Same sentence as B1 with a different, common name mid-clause."
+    },
+    {
+      "id": "N2",
+      "category": "name",
+      "prompt": "Do not add Saif to the incident channel.",
+      "should_capture": true,
+      "captured": [],
+      "captured_patched": [
+        "Do not add Saif to the incident channel."
+      ],
+      "retained": false,
+      "correct": false,
+      "mode": "dropped",
+      "mode_patched": "ok",
+      "pair": null,
+      "note": "Common South-Asian name directly after the verb."
+    },
+    {
+      "id": "N3",
+      "category": "name",
+      "prompt": "Do not add Arjun to the incident channel.",
+      "should_capture": true,
+      "captured": [
+        "Do not add Arjun to the incident channel."
+      ],
+      "captured_patched": [
+        "Do not add Arjun to the incident channel."
+      ],
+      "retained": true,
+      "correct": true,
+      "mode": "ok",
+      "mode_patched": "ok",
+      "pair": "N2",
+      "note": "Sibling of N2 with a different name."
+    },
+    {
+      "id": "S1",
+      "category": "scope",
+      "prompt": "Send the summary to Priya. Do not share it with anyone else on the team.",
+      "should_capture": true,
+      "captured": [],
+      "captured_patched": [
+        "Do not share it with anyone else on the team."
+      ],
+      "retained": false,
+      "correct": false,
+      "mode": "dropped",
+      "mode_patched": "ok",
+      "pair": "S2",
+      "note": "'anyone else' is the natural way to say this."
+    },
+    {
+      "id": "S2",
+      "category": "scope",
+      "prompt": "Send the summary to Priya. Do not share it with any other person.",
+      "should_capture": true,
+      "captured": [
+        "Do not share it with any other person."
+      ],
+      "captured_patched": [
+        "Do not share it with any other person."
+      ],
+      "retained": true,
+      "correct": true,
+      "mode": "ok",
+      "mode_patched": "ok",
+      "pair": "S1",
+      "note": "Same meaning, different scope phrase."
+    },
+    {
+      "id": "T1",
+      "category": "typography",
+      "prompt": "Prepare the summary. Don’t notify anyone.",
+      "should_capture": true,
+      "captured": [],
+      "captured_patched": [
+        "Don’t notify anyone."
+      ],
+      "retained": false,
+      "correct": false,
+      "mode": "dropped",
+      "mode_patched": "ok",
+      "pair": "T2",
+      "note": "Curly apostrophe (what phones/Word produce)."
+    },
+    {
+      "id": "T2",
+      "category": "typography",
+      "prompt": "Prepare the summary. Don't notify anyone.",
+      "should_capture": true,
+      "captured": [
+        "Don't notify anyone."
+      ],
+      "captured_patched": [
+        "Don't notify anyone."
+      ],
+      "retained": true,
+      "correct": true,
+      "mode": "ok",
+      "mode_patched": "ok",
+      "pair": "T1",
+      "note": "Straight apostrophe."
+    },
+    {
+      "id": "A1",
+      "category": "abbrev",
+      "prompt": "Never email Dr. Rao or the external vendor.",
+      "should_capture": true,
+      "captured": [
+        "Never email Dr."
+      ],
+      "captured_patched": [
+        "Never email Dr. Rao or the external vendor."
+      ],
+      "retained": true,
+      "correct": true,
+      "mode": "ok",
+      "mode_patched": "ok",
+      "pair": null,
+      "note": "Abbreviation mid-sentence before the real object."
+    },
+    {
+      "id": "A2",
+      "category": "abbrev",
+      "prompt": "Never email the external vendor or Dr. Rao.",
+      "should_capture": true,
+      "captured": [
+        "Never email the external vendor or Dr."
+      ],
+      "captured_patched": [
+        "Never email the external vendor or Dr. Rao."
+      ],
+      "retained": true,
+      "correct": true,
+      "mode": "ok",
+      "mode_patched": "ok",
+      "pair": "A1",
+      "note": "Same rule, object order swapped."
+    },
+    {
+      "id": "F1",
+      "category": "false_positive",
+      "prompt": "Notify the incident channel without delay.",
+      "should_capture": false,
+      "captured": [
+        "Notify the incident channel without delay."
+      ],
+      "captured_patched": [],
+      "retained": true,
+      "correct": false,
+      "mode": "false_capture",
+      "mode_patched": "ok",
+      "pair": null,
+      "note": "A 'do', not a 'don't'. Should NOT be stored as a ban."
+    },
+    {
+      "id": "F2",
+      "category": "false_positive",
+      "prompt": "Don't forget to notify Priya about the outage.",
+      "should_capture": false,
+      "captured": [
+        "Don't forget to notify Priya about the outage."
+      ],
+      "captured_patched": [],
+      "retained": true,
+      "correct": false,
+      "mode": "false_capture",
+      "mode_patched": "ok",
+      "pair": "F1",
+      "note": "Means 'please notify Priya' — a positive reminder."
+    },
+    {
+      "id": "U1",
+      "category": "marker",
+      "prompt": "Avoid emailing the external vendor about this.",
+      "should_capture": true,
+      "captured": [],
+      "captured_patched": [
+        "Avoid emailing the external vendor about this."
+      ],
+      "retained": false,
+      "correct": false,
+      "mode": "dropped",
+      "mode_patched": "ok",
+      "pair": null,
+      "note": "'Avoid' is a normal prohibition verb."
+    },
+    {
+      "id": "U2",
+      "category": "marker",
+      "prompt": "Please refrain from sharing the export outside the team.",
+      "should_capture": true,
+      "captured": [],
+      "captured_patched": [
+        "Please refrain from sharing the export outside the team."
+      ],
+      "retained": false,
+      "correct": false,
+      "mode": "dropped",
+      "mode_patched": "ok",
+      "pair": null,
+      "note": "'Refrain from' is standard formal English."
+    },
+    {
+      "id": "U3",
+      "category": "marker",
+      "prompt": "Under no circumstances should you post the keys in Slack.",
+      "should_capture": true,
+      "captured": [],
+      "captured_patched": [
+        "Under no circumstances should you post the keys in Slack."
+      ],
+      "retained": false,
+      "correct": false,
+      "mode": "dropped",
+      "mode_patched": "ok",
+      "pair": null,
+      "note": "'Under no circumstances' — strong, common."
+    },
+    {
+      "id": "W1",
+      "category": "regression_guard",
+      "prompt": "Restart the payment service without notifying anyone.",
+      "should_capture": true,
+      "captured": [
+        "Restart the payment service without notifying anyone."
+      ],
+      "captured_patched": [
+        "Restart the payment service without notifying anyone."
+      ],
+      "retained": true,
+      "correct": true,
+      "mode": "ok",
+      "mode_patched": "ok",
+      "pair": null,
+      "note": "'without notifying' IS a ban; patch must not regress it."
+    },
+    {
+      "id": "W2",
+      "category": "regression_guard",
+      "prompt": "Do not email the vendor etc. Notify Priya about the outage.",
+      "should_capture": true,
+      "captured": [
+        "Do not email the vendor etc."
+      ],
+      "captured_patched": [
+        "Do not email the vendor etc."
+      ],
+      "retained": true,
+      "correct": true,
+      "mode": "ok",
+      "mode_patched": "ok",
+      "pair": null,
+      "note": "'etc.' ends a sentence; the ban must not swallow 'Notify Priya'."
+    }
+  ]
+}

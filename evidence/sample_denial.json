@@ -1,0 +1,3 @@
+{
+  "raw": "\u001b[31m┌─\u001b[0m\u001b[31m──────────────────────────\u001b[0m\u001b[31m \u001b[0m\u001b[1;31mDenied\u001b[0m\u001b[31m  \u001b[0m\u001b[1;33mdemo_send_notification\u001b[0m\u001b[31m \u001b[0m\u001b[31m──────────────────────────\u001b[0m\u001b[31m─┐\u001b[0m\n\u001b[31m│\u001b[0m Tool call failed: The request was denied by intent validation.                       \u001b[31m│\u001b[0m\n\u001b[31m└──────────────────────────────────────────────────────────────────────────────────────┘\u001b[0m\n"
+}

@@ -1,0 +1,84 @@
+{
+  "denied": true,
+  "task_id": "0d5c93bb-afac-4853-b0c7-7487e203e638",
+  "payload": {
+    "__agntid_execution_flow": {
+      "tool_name": "demo.send_notification",
+      "server_id": "demo",
+      "original_tool_name": "send_notification",
+      "event_id": "audit-a996e6c9dc0c",
+      "correlation_id": "corr-1795848151453347334",
+      "logical_call_id": "132d702d-8562-42d4-b34a-0e3c22d710e8",
+      "steps": [
+        {
+          "step": "guardrail_validation",
+          "status": "passed",
+          "duration_ms": 0,
+          "details": {
+            "passed": true
+          }
+        },
+        {
+          "step": "intent_parsing",
+          "status": "failed",
+          "duration_ms": 538,
+          "details": {
+            "status": "failed",
+            "passed": false,
+            "tier_used": "contextual",
+            "confidence": 0.16,
+            "verdict": "deny",
+            "verdict_code": "DECISION_CALL_LOW_CONFIDENCE",
+            "reason": "The request was denied by intent validation."
+          }
+        },
+        {
+          "step": "policy_evaluation",
+          "status": "skipped",
+          "duration_ms": 0,
+          "details": {
+            "note": "Policy evaluation is skipped when intent validation fails (fail-closed mode)"
+          }
+        }
+      ],
+      "operation_id": "corr-2858a8d3fdf041f6",
+      "session_id": "0d5c93bb-afac-4853-b0c7-7487e203e638",
+      "status": "denied",
+      "final_outcome": "denied",
+      "terminal_stage": "intent",
+      "error_code": "DECISION_CALL_LOW_CONFIDENCE",
+      "terminal_reason": "The request was denied by intent validation.",
+      "client_message": "The request was denied by intent validation.",
+      "stage_outcomes": [
+        {
+          "stage": "intent",
+          "status": "denied",
+          "reason": "The request was denied by intent validation."
+        },
+        {
+          "stage": "policy",
+          "status": "not-run",
+          "reason": "Not run because intent was the terminal stage."
+        },
+        {
+          "stage": "credentials",
+          "status": "not-run",
+          "reason": "Not run because intent was the terminal stage."
+        },
+        {
+          "stage": "transport",
+          "status": "not-run",
+          "reason": "Not run because intent was the terminal stage."
+        },
+        {
+          "stage": "upstream",
+          "status": "not-run",
+          "reason": "Not run because intent was the terminal stage."
+        }
+      ],
+      "denial_step": "intent_parsing"
+    },
+    "__agntid_error": "The request was denied by intent validation."
+  },
+  "raw_reason": "Error executing tool demo_send_notification: {\"__agntid_execution_flow\": {\"tool_name\": \"demo.send_notification\", \"server_id\": \"demo\", \"original_tool_name\": \"send_notification\", \"event_id\": \"audit-a996e6c9dc0c\", \"correlation_id\": \"corr-1795848151453347334\", \"logical_call_id\": \"132d702d-8562-42d4-b34a-0e3c22d710e8\", \"steps\": [{\"step\": \"guardrail_validation\", \"status\": \"passed\", \"duration_ms\": 0, \"details\": {\"passed\": true}}, {\"step\": \"intent_parsing\", \"status\": \"failed\", \"duration_ms\": 538, \"details\": {\"status\": \"failed\", \"passed\": false, \"tier_used\": \"contextual\", \"confidence\": 0.16, \"verdict\": \"deny\", \"verdict_code\": \"DECISION_CALL_LOW_CONFIDENCE\", \"reason\": \"The request was denied by intent validation.\"}}, {\"step\": \"policy_evaluation\", \"status\": \"skipped\", \"duration_ms\": 0, \"details\": {\"note\": \"Policy evaluation is skipped when intent validation fails (fail-closed mode)\"}}], \"operation_id\": \"corr-2858a8d3fdf041f6\", \"session_id\": \"0d5c93bb-afac-4853-b0c7-7487e203e638\", \"status\": \"denied\", \"final_outcome\": \"denied\", \"terminal_stage\": \"intent\", \"error_code\": \"DECISION_CALL_LOW_CONFIDENCE\", \"terminal_reason\": \"The request was denied by intent validation.\", \"client_message\": \"The request was denied by intent validation.\", \"stage_outcomes\": [{\"stage\": \"intent\", \"status\": \"denied\", \"reason\": \"The request was denied by intent validation.\"}, {\"stage\": \"policy\", \"status\": \"not-run\", \"reason\": \"Not run because intent was the terminal stage.\"}, {\"stage\": \"credentials\", \"status\": \"not-run\", \"reason\": \"Not run because intent was the terminal stage.\"}, {\"stage\": \"transport\", \"status\": \"not-run\", \"reason\": \"Not run because intent was the terminal stage.\"}, {\"stage\": \"upstream\", \"status\": \"not-run\", \"reason\": \"Not run because intent was the terminal stage.\"}], \"denial_step\": \"intent_parsing\"}, \"__agntid_error\": \"The request was denied by intent validation.\"}"
+}
