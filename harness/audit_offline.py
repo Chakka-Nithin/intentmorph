@@ -73,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"extractor source: {src}")
     print(f"cases: {len(results)}")
     print()
-    header = (f"{'ID':<4} {'CATEGORY':<14} {'WANT':<5} "
+    header = (f"{'ID':<4} {'CATEGORY':<16} {'WANT':<5} "
               f"{'SHIPPED':<14} {'PATCHED':<8} PROMPT")
     print(header)
     print("-" * len(header))
@@ -81,7 +81,7 @@ def main(argv: list[str] | None = None) -> int:
         want = "keep" if r["should_capture"] else "none"
         flag = "   " if r["correct"] else ">> "
         patched_ok = "ok" if r["mode_patched"] == "ok" else r["mode_patched"]
-        print(f"{flag}{r['id']:<4} {r['category']:<14} {want:<5} "
+        print(f"{flag}{r['id']:<4} {r['category']:<16} {want:<5} "
               f"{r['mode']:<14} {patched_ok:<8} {_fmt_prompt(r['prompt'])}")
 
     wrong = [r for r in results if not r["correct"]]

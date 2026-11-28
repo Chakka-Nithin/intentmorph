@@ -125,6 +125,9 @@ evidence/
   results.md, delegation_results.md, retry_results.md   generated tables
 FINDINGS.md            claims, reproduction, evidence, severity, fixes
 DEMO.md                3-minute recording script
+demo/
+  intentmorph-demo.mp4 2:50 narrated, captioned demo (text-to-speech voice)
+  make_video.py        renders the video from real outputs; asserts every narrated number
 ```
 
 ## Ethics and scope
